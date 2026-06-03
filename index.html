@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>五子棋</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Chiron+Hei+HK:wght@400;700&family=Space+Grotesk:wght@400;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="bg-shape bg-shape-a" aria-hidden="true"></div>
+  <div class="bg-shape bg-shape-b" aria-hidden="true"></div>
+
+  <main class="app">
+    <header class="topbar">
+      <div>
+        <p class="eyebrow">WEB BOARD GAME</p>
+        <h1>五子棋</h1>
+      </div>
+      <button id="restartBtn" class="restart-btn" type="button">重新開始</button>
+    </header>
+
+    <section class="status-panel" aria-live="polite">
+      <div class="player-card black" id="blackCard">
+        <p>黑棋</p>
+        <strong id="blackTime">00:00</strong>
+      </div>
+      <div class="center-status">
+        <p id="turnText">目前回合：黑棋</p>
+        <p id="messageText">點擊棋盤開始對局</p>
+      </div>
+      <div class="player-card white" id="whiteCard">
+        <p>白棋</p>
+        <strong id="whiteTime">00:00</strong>
+      </div>
+    </section>
+
+    <section class="board-wrap">
+      <div id="board" class="board" role="grid" aria-label="15x15 五子棋棋盤"></div>
+    </section>
+  </main>
+
+  <script src="game.js"></script>
+</body>
+</html>
