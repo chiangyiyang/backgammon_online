@@ -16,11 +16,48 @@
   <main class="app">
     <header class="topbar">
       <div>
-        <p class="eyebrow">WEB BOARD GAME</p>
-        <h1>五子棋</h1>
+        <p class="eyebrow">MQTT BOARD GAME</p>
+        <h1>雙人房間五子棋</h1>
       </div>
-      <button id="restartBtn" class="restart-btn" type="button">重新開始</button>
+      <div class="topbar-actions">
+        <button id="restartBtn" class="restart-btn" type="button">重新開始</button>
+        <button id="leaveBtn" class="ghost-btn" type="button">離開房間</button>
+      </div>
     </header>
+
+    <section class="connection-panel" aria-label="房間連線控制">
+      <div class="connection-grid">
+        <label class="field">
+          <span>Broker URL</span>
+          <input id="brokerUrl" type="text" value="wss://broker.emqx.io:8084/mqtt" />
+        </label>
+        <label class="field">
+          <span>房間代碼</span>
+          <input id="roomId" type="text" placeholder="例如：room-123456" />
+        </label>
+        <label class="field">
+          <span>暱稱</span>
+          <input id="nickname" type="text" placeholder="玩家名稱" maxlength="16" />
+        </label>
+      </div>
+      <div class="connection-actions">
+        <button id="createRoomBtn" class="action-btn primary" type="button">建立房間</button>
+        <button id="joinRoomBtn" class="action-btn" type="button">加入房間</button>
+        <button id="leaveRoomBtn" class="action-btn ghost" type="button">離開房間</button>
+      </div>
+      <div id="assignPanel" class="assign-panel hidden" aria-live="polite">
+        <p id="assignPrompt">玩家已加入，請由房主設定黑白。</p>
+        <div class="assign-actions">
+          <button id="hostBlackBtn" class="action-btn" type="button">房主執黑</button>
+          <button id="hostWhiteBtn" class="action-btn" type="button">房主執白</button>
+        </div>
+      </div>
+      <div class="connection-status">
+        <p id="connectionText">尚未連線</p>
+        <p id="roomText">未加入房間</p>
+        <p id="roleText">角色：未分配</p>
+      </div>
+    </section>
 
     <section class="status-panel" aria-live="polite">
       <div class="player-card black" id="blackCard">
@@ -42,6 +79,7 @@
     </section>
   </main>
 
+  <script src="https://unpkg.com/mqtt/dist/mqtt.min.js"></script>
   <script src="game.js"></script>
 </body>
 </html>
